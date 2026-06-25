@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: deployment-service
+    runtime: docker
+    dockerfilePath: ./docker/Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: deployment-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: APP_NAME
+        value: deployment-service
+      - key: APP_VERSION
+        value: "1.0.0"
+      - key: DEBUG
+        value: "false"
+      - key: POOL_SIZE
+        value: "5"
+      - key: MAX_OVERFLOW
+        value: "10"
+
+databases:
+  - name: deployment-db
+    plan: free
+    databaseName: deployment
+    user: postgres
