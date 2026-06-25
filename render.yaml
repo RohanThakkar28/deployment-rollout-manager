@@ -28,4 +28,3 @@ databases:
   - name: deployment-db
     plan: free
     databaseName: deployment
-    user: postgres
