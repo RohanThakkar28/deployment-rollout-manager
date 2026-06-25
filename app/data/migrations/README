@@ -1,0 +1,7 @@
+Generic single-database configuration with an async (asyncpg) engine.
+
+This Alembic environment reads the database URL from the application's
+settings (DATABASE_URL in .env) via env.py, falling back to the value in
+alembic.ini. Run migrations with:
+
+    alembic upgrade head
